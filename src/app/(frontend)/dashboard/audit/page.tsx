@@ -105,7 +105,7 @@ export default function AuditLogPage() {
                   }`}
                 >
                   <td className="px-6 py-4 whitespace-nowrap text-muted-foreground">
-                    {new Date(log.created_at || Date.now()).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' })}
+                    {new Date(log.created_at || Date.now()).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true })}
                   </td>
                   <td className="px-6 py-4">
                     <div className="font-medium">{log.user_name}</div>

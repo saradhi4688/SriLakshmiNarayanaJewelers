@@ -24,8 +24,8 @@ export async function logActivity(params: AuditLogParams): Promise<void> {
     try {
       const res = await client.query(
         `INSERT INTO audit_logs 
-         (user_id, action_type, entity_type, entity_id, previous_value, new_value) 
-         VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
+         VALUES ($1, $2, $3, $4, $5, $6) 
+         RETURNING id, user_id, action_type, entity_type, entity_id, previous_value, new_value, (timestamp AT TIME ZONE 'UTC') as timestamp`,
         [
           userId,
           actionType,

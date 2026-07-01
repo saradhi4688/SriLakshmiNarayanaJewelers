@@ -51,10 +51,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <div className="flex min-h-screen bg-muted/30">
+    <div className="flex flex-col md:flex-row min-h-screen bg-muted/30">
       <Sidebar user={user} />
       <div className="flex-1 overflow-auto">
-        <main className="p-8">
+        <main className="p-4 md:p-8">
           {children}
         </main>
       </div>

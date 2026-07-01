@@ -16,7 +16,7 @@ export async function GET() {
       const res = await client.query(`
         SELECT 
           id, action_type, entity_type, entity_id, previous_value, new_value, 
-          timestamp as created_at, user_name, role as user_role
+          (timestamp AT TIME ZONE 'UTC') as created_at, user_name, role as user_role
         FROM audit_logs
         ORDER BY timestamp DESC
         LIMIT 50

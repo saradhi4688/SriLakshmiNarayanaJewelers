@@ -96,9 +96,9 @@ export function ProductImageGallery({ imageUrl, title }: ProductImageGalleryProp
                 src={imageUrl}
                 alt={title}
                 fill
-                className="object-contain"
-                sizes="250vw"
-                quality={100}
+                className={`object-contain transition-transform duration-500 ${isZoomed ? "scale-150 cursor-zoom-out" : "scale-100 cursor-zoom-in"}`}
+                onClick={handleImageClick}
+                sizes="100vw"
                 priority
               />
             </div>

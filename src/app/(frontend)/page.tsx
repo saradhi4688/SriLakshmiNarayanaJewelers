@@ -142,7 +142,7 @@ export default async function Home() {
               <div key={prod.id} className="shrink-0 w-[140px] md:w-56 snap-center flex flex-col items-center group">
                 <Link href={`/product/${prod.id}`} className="w-full aspect-[4/5] relative rounded-xl overflow-hidden shadow-sm hover:shadow-md mb-3 block">
                   {prod.cloudinary_url ? (
-                    <Image src={prod.cloudinary_url} alt={prod.title} fill className="object-cover" />
+                    <Image src={prod.cloudinary_url} alt={prod.title} fill className="object-cover" sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 15vw" />
                   ) : (
                     <div className="w-full h-full bg-muted flex items-center justify-center">No Image</div>
                   )}
